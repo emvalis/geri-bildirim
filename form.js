@@ -350,10 +350,8 @@ $("f").onsubmit = function (e) {
   setBtn("Gönderiliyor… 0%", 0);
 
   var fd = new FormData(form);
-  var ref = "EMV-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-  var head = [ref, "E-posta: " + (contact || "belirtilmedi"), "Cihaz: " + navigator.userAgent.slice(0, 140) + " | " + screen.width + "x" + screen.height];
   fd.set("sicil", (contact || "belirtilmedi").slice(0, 50));   // mevcut worker "sicil" alanını bekliyor
-  fd.set("message", head.join("\n") + "\n\n" + msg);
+  fd.set("message", msg);
   files.forEach(function (f) { fd.append("files", f, f.name); });
 
   var xhr = new XMLHttpRequest();
@@ -405,7 +403,7 @@ $("f").onsubmit = function (e) {
     save();
     files = [];
     render();
-    openModal("ok", "Teşekkürler!", (r.message || "Geri bildiriminiz alındı.") + "\nTakip numaranız: " + ref);
+    openModal("ok", "Teşekkürler!", (r.message || "Geri bildiriminiz alındı."));
 
     clearTimeout(resetTimer);
     resetTimer = setTimeout(function () {
