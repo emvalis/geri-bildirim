@@ -328,6 +328,7 @@ $("f").onsubmit = function (e) {
 
   var form = e.target;
   var contact = $("contact").value.trim();
+  var msg = $("message").value.trim();
   var okC = !contact || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
   setInvalid("contact", "fs", !okC);
   setInvalid("message", "fm", !msg);
